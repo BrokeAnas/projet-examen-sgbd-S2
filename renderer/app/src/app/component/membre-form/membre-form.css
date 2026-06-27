@@ -1,0 +1,21 @@
+.champ {
+    margin-bottom: 1rem;
+}
+
+.champ label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.champ input,
+.champ select {
+    width: 100%;
+}
+
+.actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}

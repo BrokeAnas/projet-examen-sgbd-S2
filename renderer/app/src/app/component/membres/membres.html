@@ -1,0 +1,50 @@
+<!-- En-tête : titre + bouton vers le formulaire de création (RouterLink) -->
+<div class="entete">
+    <h1>Membres</h1>
+    <a class="btn" routerLink="/membres/nouveau">+ Nouveau membre</a>
+</div>
+
+<!-- Barre de filtre : statut + compteur de membres actifs + action transactionnelle -->
+<div class="card barre-filtre">
+    <label for="filtre-statut">Filtrer par statut :</label>
+    <select id="filtre-statut"
+            [value]="filtre()"
+            (change)="changerFiltre($any($event.target).value)">
+        <option value="TOUS">Tous</option>
+        <option value="ACTIF">Actifs</option>
+        <option value="SUSPENDU">Suspendus</option>
+        <option value="RESILIE">Résiliés</option>
+    </select>
+
+    <span class="compteur">{{ nbActifs() }} membre(s) actif(s)</span>
+
+    <!-- Déclenche la transaction Prisma (tous les SUSPENDU → ACTIF) côté Main Process -->
+    <button class="btn btn-success" (click)="activerSuspendus()">
+        Activer les suspendus
+    </button>
+</div>
+
+<!-- Liste filtrée : chaque membre est rendu par le composant enfant <app-ligne-membre>.
+     [membre]="m"   → @Input  (parent → enfant)
+     (supprime)="…" → @Output (enfant → parent : reçoit l'id à supprimer) -->
+@if (listeFiltree().length === 0) {
+    <div class="card">Aucun membre à afficher.</div>
+} @else {
+    <table>
+        <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Prénom</th>
+                <th>Email</th>
+                <th>Inscription</th>
+                <th>Statut</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (m of listeFiltree(); track m.id) {
+                <app-ligne-membre [membre]="m" (supprime)="supprimer($event)" />
+            }
+        </tbody>
+    </table>
+}

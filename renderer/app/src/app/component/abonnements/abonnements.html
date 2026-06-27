@@ -1,0 +1,66 @@
+<h1>Abonnements</h1>
+
+<div class="card">
+    <h3>Nouvel abonnement</h3>
+    @if (membres().length === 0) {
+        <p>Ajoute d'abord au moins un membre.</p>
+    } @else {
+        <div class="form-ligne">
+            <select [value]="nouveauType()"
+                    (change)="nouveauType.set($any($event.target).value)">
+                <option value="MENSUEL">Mensuel</option>
+                <option value="TRIMESTRIEL">Trimestriel</option>
+                <option value="ANNUEL">Annuel</option>
+            </select>
+            <!-- Champ numérique : prix de l'abonnement, lié au signal nouveauPrix -->
+            <input type="number" placeholder="Prix"
+                   [value]="nouveauPrix()" (input)="nouveauPrix.set(+$any($event.target).value)" />
+            <input type="date" [value]="nouvelleDateDebut()"
+                   (input)="nouvelleDateDebut.set($any($event.target).value)" />
+            <input type="date" [value]="nouvelleDateFin()"
+                   (input)="nouvelleDateFin.set($any($event.target).value)" />
+            <select [value]="nouveauMembreId()"
+                    (change)="nouveauMembreId.set(+$any($event.target).value)">
+                @for (m of membres(); track m.id) {
+                    <option [value]="m.id">{{ m.prenom }} {{ m.nom }}</option>
+                }
+            </select>
+            <button class="btn" (click)="ajouter()">Ajouter</button>
+        </div>
+    }
+</div>
+
+@if (liste().length === 0) {
+    <div class="card">Aucun abonnement.</div>
+} @else {
+    <div class="card">
+        <strong>{{ liste().length }}</strong> abonnements ·
+        chiffre d'affaires cumulé : <strong>{{ chiffreAffaires() }} €</strong>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>Membre</th>
+                <th>Type</th>
+                <th>Prix</th>
+                <th>Début</th>
+                <th>Fin</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (a of liste(); track a.id) {
+                <tr>
+                    <td>{{ nomMembre(a.membreId) }}</td>
+                    <td>{{ a.type }}</td>
+                    <td>{{ a.prix }} €</td>
+                    <td>{{ a.dateDebut | date: 'dd/MM/yyyy' }}</td>
+                    <td>{{ a.dateFin | date: 'dd/MM/yyyy' }}</td>
+                    <td>
+                        <button class="btn btn-danger" (click)="supprimer(a.id)">Supprimer</button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

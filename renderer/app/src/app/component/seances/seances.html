@@ -1,0 +1,86 @@
+<h1>Séances</h1>
+
+<div class="card">
+    <h3>Nouvelle séance</h3>
+    @if (cours().length === 0 || salles().length === 0) {
+        <p>Ajoute d'abord au moins un cours et une salle.</p>
+    } @else {
+        <div class="form-ligne">
+            <input type="datetime-local"
+                   [value]="nouvelleDate()" (input)="nouvelleDate.set($any($event.target).value)" />
+            <select [value]="nouveauCoursId()" (change)="nouveauCoursId.set(+$any($event.target).value)">
+                @for (c of cours(); track c.id) {
+                    <option [value]="c.id">{{ c.titre }}</option>
+                }
+            </select>
+            <select [value]="nouvelleSalleId()" (change)="nouvelleSalleId.set(+$any($event.target).value)">
+                @for (s of salles(); track s.id) {
+                    <option [value]="s.id">{{ s.nom }}</option>
+                }
+            </select>
+            <button class="btn" (click)="ajouter()">Ajouter</button>
+        </div>
+    }
+</div>
+
+@if (liste().length === 0) {
+    <div class="card">Aucune séance.</div>
+} @else {
+    @for (s of liste(); track s.id) {
+        <div class="card">
+            <div class="seance-entete">
+                <div>
+                    <strong>{{ s.dateHeure | date: 'EEEE dd/MM/yyyy HH:mm' }}</strong>
+                    <p class="meta">
+                        {{ s.cours?.titre }} · {{ s.salle?.nom }}
+                        @if (s.cours?.coach) {
+                            · {{ s.cours?.coach?.prenom }} {{ s.cours?.coach?.nom }}
+                        }
+                        · {{ s.inscriptions?.length ?? 0 }} / {{ s.cours?.capaciteMax }} inscrits
+                    </p>
+                </div>
+                <button class="btn btn-danger" (click)="supprimer(s.id)">Supprimer</button>
+            </div>
+
+            <details>
+                <summary>Gérer les inscriptions</summary>
+
+                <div class="ligne-inscription">
+                    <select [value]="membreAInscrire()" (change)="membreAInscrire.set(+$any($event.target).value)">
+                        @for (m of membres(); track m.id) {
+                            <option [value]="m.id">{{ m.prenom }} {{ m.nom }}</option>
+                        }
+                    </select>
+                    <button class="btn" (click)="inscrire(s.id)">Inscrire</button>
+                </div>
+
+                @if (s.inscriptions && s.inscriptions.length > 0) {
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Membre</th>
+                                <th>Présent</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (i of s.inscriptions; track i.membreId) {
+                                <tr>
+                                    <td>{{ nomMembre(i.membreId) }}</td>
+                                    <td>
+                                        <input type="checkbox" [checked]="i.presence"
+                                               (change)="basculerPresence(i.membreId, s.id, $event)" />
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-danger"
+                                                (click)="desinscrire(i.membreId, s.id)">Désinscrire</button>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+            </details>
+        </div>
+    }
+}

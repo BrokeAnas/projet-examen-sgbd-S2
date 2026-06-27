@@ -1,0 +1,13 @@
+:host { display: contents; }
+
+.actions {
+    display: flex;
+    gap: 0.4rem;
+}
+
+.actions .btn {
+    text-decoration: none;
+    display: inline-block;
+    font-size: 0.85rem;
+    padding: 0.35rem 0.7rem;
+}

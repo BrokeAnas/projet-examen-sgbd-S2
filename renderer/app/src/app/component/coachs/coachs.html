@@ -1,0 +1,45 @@
+<h1>Coachs</h1>
+
+<div class="card">
+    <h3>Nouveau coach</h3>
+    <div class="form-ligne">
+        <input type="text" placeholder="Nom"
+               [value]="nouveauNom()" (input)="nouveauNom.set($any($event.target).value)" />
+        <input type="text" placeholder="Prénom"
+               [value]="nouveauPrenom()" (input)="nouveauPrenom.set($any($event.target).value)" />
+        <input type="text" placeholder="Spécialité"
+               [value]="nouvelleSpecialite()" (input)="nouvelleSpecialite.set($any($event.target).value)" />
+        <input type="number" placeholder="Salaire"
+               [value]="nouveauSalaire()" (input)="nouveauSalaire.set(+$any($event.target).value)" />
+        <button class="btn" (click)="ajouter()">Ajouter</button>
+    </div>
+</div>
+
+@if (liste().length === 0) {
+    <div class="card">Aucun coach.</div>
+} @else {
+    <table>
+        <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Prénom</th>
+                <th>Spécialité</th>
+                <th>Salaire</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (c of liste(); track c.id) {
+                <tr>
+                    <td>{{ c.nom }}</td>
+                    <td>{{ c.prenom }}</td>
+                    <td>{{ c.specialite }}</td>
+                    <td>{{ c.salaire }} €</td>
+                    <td>
+                        <button class="btn btn-danger" (click)="supprimer(c.id)">Supprimer</button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

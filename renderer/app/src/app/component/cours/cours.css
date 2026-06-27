@@ -1,0 +1,25 @@
+.form-ligne {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr 1fr 1fr auto;
+    gap: 0.5rem;
+}
+
+.ligne-cours {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.ligne-cours h3 {
+    margin: 0 0 0.3rem 0;
+}
+
+.ligne-cours .desc {
+    margin: 0.2rem 0;
+    color: #6b7280;
+}
+
+.ligne-cours .meta {
+    margin: 0.3rem 0;
+    font-size: 0.9rem;
+}

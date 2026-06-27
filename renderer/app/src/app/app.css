@@ -1,0 +1,27 @@
+.main-nav {
+    background: white;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid #e5e7eb;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.main-nav .brand {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #2563eb;
+    margin-right: 1rem;
+}
+
+.main-nav a {
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    color: #4b5563;
+    text-decoration: none;
+}
+
+.main-nav a.active {
+    background: #2563eb;
+    color: white;
+}

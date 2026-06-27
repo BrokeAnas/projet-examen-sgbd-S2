@@ -1,0 +1,20 @@
+<!-- Composant ENFANT : affiche UNE ligne du tableau des membres.
+     Le host est en display:contents (cf. ligne-membre.css) → ce <tr> s'intègre
+     directement dans le <tbody> du tableau du parent <app-membres>. -->
+<tr>
+    <td>{{ membre.nom }}</td>
+    <td>{{ membre.prenom }}</td>
+    <td>{{ membre.email }}</td>
+    <td>{{ membre.dateInscription | date: 'dd/MM/yyyy' }}</td>
+    <td>
+        <span class="badge badge-{{ membre.statut }}">{{ membre.statut }}</span>
+    </td>
+    <td>
+        <div class="actions">
+            <!-- RouterLink vers le formulaire d'édition (route membres/:id/modifier) -->
+            <a class="btn" [routerLink]="['/membres', membre.id, 'modifier']">Modifier</a>
+            <!-- @Output : on "crie" l'événement supprime ; le parent l'écoute et supprime -->
+            <button class="btn btn-danger" (click)="onSupprimer()">Supprimer</button>
+        </div>
+    </td>
+</tr>

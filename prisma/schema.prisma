@@ -1,0 +1,113 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ─── Énumérations ──────────────────────────────────────────────
+
+enum StatutMembre {
+  ACTIF
+  SUSPENDU
+  RESILIE
+}
+
+enum TypeAbonnement {
+  MENSUEL
+  TRIMESTRIEL
+  ANNUEL
+}
+
+// ─── Modèles ───────────────────────────────────────────────────
+
+model Membre {
+  id              Int          @id @default(autoincrement())
+  nom             String
+  prenom          String
+  email           String       @unique
+  dateInscription DateTime     @default(now())
+  statut          StatutMembre @default(ACTIF)
+
+  abonnements  Abonnement[]
+  inscriptions Inscription[]
+}
+
+model Coach {
+  id           Int      @id @default(autoincrement())
+  nom          String
+  prenom       String
+  specialite   String
+  dateEmbauche DateTime @default(now())
+  salaire      Float
+
+  cours Cours[]
+}
+
+model Cours {
+  id           Int     @id @default(autoincrement())
+  titre        String
+  description  String?
+  dureeMinutes Int
+  capaciteMax  Int
+
+  // Restrict : on refuse de supprimer un coach qui anime encore des cours.
+  coachId Int
+  coach   Coach @relation(fields: [coachId], references: [id], onDelete: Restrict)
+
+  seances Seance[]
+}
+
+model Salle {
+  id          Int     @id @default(autoincrement())
+  nom         String
+  capacite    Int
+  equipements String?
+
+  seances Seance[]
+}
+
+model Seance {
+  id        Int      @id @default(autoincrement())
+  dateHeure DateTime
+
+  // Cascade : si le cours est supprimé, ses séances disparaissent aussi.
+  coursId Int
+  cours   Cours @relation(fields: [coursId], references: [id], onDelete: Cascade)
+
+  // Restrict : on refuse de supprimer une salle qui a encore des séances.
+  salleId Int
+  salle   Salle @relation(fields: [salleId], references: [id], onDelete: Restrict)
+
+  inscriptions Inscription[]
+}
+
+// Table de jonction N:M EXPLICITE entre Membre et Seance.
+// Explicite parce qu'on veut stocker dateInscription et presence en plus.
+// La PK composite (membreId, seanceId) interdit qu'un membre s'inscrive deux fois.
+model Inscription {
+  membreId Int
+  membre   Membre @relation(fields: [membreId], references: [id], onDelete: Cascade)
+
+  seanceId Int
+  seance   Seance @relation(fields: [seanceId], references: [id], onDelete: Cascade)
+
+  dateInscription DateTime @default(now())
+  presence        Boolean  @default(false)
+
+  @@id([membreId, seanceId])
+}
+
+model Abonnement {
+  id        Int            @id @default(autoincrement())
+  type      TypeAbonnement
+  prix      Float
+  dateDebut DateTime
+  dateFin   DateTime
+
+  // Cascade : supprimer un membre supprime son historique d'abonnements.
+  membreId Int
+  membre   Membre @relation(fields: [membreId], references: [id], onDelete: Cascade)
+}

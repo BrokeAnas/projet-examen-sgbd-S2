@@ -1,0 +1,49 @@
+<h1>Cours</h1>
+
+<div class="card">
+    <h3>Nouveau cours</h3>
+    @if (coachs().length === 0) {
+        <p>Ajoute d'abord au moins un coach.</p>
+    } @else {
+        <div class="form-ligne">
+            <input type="text" placeholder="Titre"
+                   [value]="nouveauTitre()" (input)="nouveauTitre.set($any($event.target).value)" />
+            <input type="text" placeholder="Description (optionnel)"
+                   [value]="nouvelleDescription()" (input)="nouvelleDescription.set($any($event.target).value)" />
+            <input type="number" placeholder="Durée (min)"
+                   [value]="nouvelleDuree()" (input)="nouvelleDuree.set(+$any($event.target).value)" />
+            <input type="number" placeholder="Capacité max"
+                   [value]="nouvelleCapacite()" (input)="nouvelleCapacite.set(+$any($event.target).value)" />
+            <select [value]="nouveauCoachId()" (change)="nouveauCoachId.set(+$any($event.target).value)">
+                @for (c of coachs(); track c.id) {
+                    <option [value]="c.id">{{ c.prenom }} {{ c.nom }}</option>
+                }
+            </select>
+            <button class="btn" (click)="ajouter()">Ajouter</button>
+        </div>
+    }
+</div>
+
+@if (liste().length === 0) {
+    <div class="card">Aucun cours.</div>
+} @else {
+    @for (c of liste(); track c.id) {
+        <div class="card">
+            <div class="ligne-cours">
+                <div>
+                    <h3>{{ c.titre }}</h3>
+                    @if (c.description) {
+                        <p class="desc">{{ c.description }}</p>
+                    }
+                    <p class="meta">
+                        {{ c.dureeMinutes }} min · capacité {{ c.capaciteMax }}
+                        @if (c.coach) {
+                            · Coach : {{ c.coach.prenom }} {{ c.coach.nom }} ({{ c.coach.specialite }})
+                        }
+                    </p>
+                </div>
+                <button class="btn btn-danger" (click)="supprimer(c.id)">Supprimer</button>
+            </div>
+        </div>
+    }
+}

@@ -1,0 +1,27 @@
+.entete {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.entete .btn {
+    text-decoration: none;
+    display: inline-block;
+}
+
+.barre-filtre {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.barre-filtre label {
+    font-weight: 500;
+}
+
+.compteur {
+    margin-left: auto;
+    margin-right: 1rem;
+    color: #6b7280;
+}

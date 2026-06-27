@@ -1,0 +1,25 @@
+.form-ligne {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr auto;
+    gap: 0.5rem;
+}
+
+.seance-entete {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.meta {
+    margin: 0.3rem 0;
+    color: #6b7280;
+    font-size: 0.9rem;
+}
+
+.ligne-inscription {
+    display: flex;
+    gap: 0.5rem;
+    margin: 0.5rem 0;
+}
+
+.ligne-inscription select { flex: 1; }

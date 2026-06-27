@@ -1,0 +1,46 @@
+<!-- Titre dynamique : création si idEdition est null, sinon édition -->
+<h1>{{ idEdition() === null ? 'Nouveau membre' : 'Modifier le membre' }}</h1>
+
+<div class="card">
+    <!-- Formulaire RÉACTIF : lié au FormGroup défini dans le .ts -->
+    <form [formGroup]="form" (ngSubmit)="enregistrer()">
+        <div class="champ">
+            <label for="nom">Nom</label>
+            <input id="nom" type="text" formControlName="nom" placeholder="Nom" />
+            @if (form.controls['nom'].touched && form.controls['nom'].invalid) {
+                <div class="error">Le nom est obligatoire.</div>
+            }
+        </div>
+
+        <div class="champ">
+            <label for="prenom">Prénom</label>
+            <input id="prenom" type="text" formControlName="prenom" placeholder="Prénom" />
+            @if (form.controls['prenom'].touched && form.controls['prenom'].invalid) {
+                <div class="error">Le prénom est obligatoire.</div>
+            }
+        </div>
+
+        <div class="champ">
+            <label for="email">Email</label>
+            <input id="email" type="email" formControlName="email" placeholder="email@exemple.com" />
+            @if (form.controls['email'].touched && form.controls['email'].invalid) {
+                <div class="error">Une adresse e-mail valide est obligatoire.</div>
+            }
+        </div>
+
+        <div class="champ">
+            <label for="statut">Statut</label>
+            <select id="statut" formControlName="statut">
+                <option value="ACTIF">Actif</option>
+                <option value="SUSPENDU">Suspendu</option>
+                <option value="RESILIE">Résilié</option>
+            </select>
+        </div>
+
+        <div class="actions">
+            <!-- Désactivé tant que le formulaire est invalide -->
+            <button type="submit" class="btn" [disabled]="form.invalid">Enregistrer</button>
+            <button type="button" class="btn btn-danger" (click)="annuler()">Annuler</button>
+        </div>
+    </form>
+</div>
